@@ -1,0 +1,21 @@
+run_name: cifar10_dynamic_expander
+seed: 0
+results_path: results/main_results.csv
+dataset: { name: CIFAR10, root: ./data/CIFAR10 }
+transform: { topology: expander, expander_degree: 10, num_virtual_nodes: 1 }
+model:
+  task: graph
+  pool: mean
+  hidden_dim: 40
+  num_layers: 5
+  num_heads: 4
+  out_dim: 10
+  dropout: 0.1
+  attn_dropout: 0.1
+  use_mpnn: true
+  dynamic: true                # <-- Pitch A
+  topology: expander
+  expander_degree: 10
+  regenerate_every: 1          # resample every forward pass
+  pe_dim: 8
+train: { epochs: 50, batch_size: 32, lr: 0.001, weight_decay: 1.0e-5 }
