@@ -72,7 +72,3 @@ At 4 transformer layers on a Watts-Strogatz base graph ($n=2000$, $k=2$, expande
 2. **Static reuse is the design lever left on the table.** Layer-wise rewiring adds 0 parameters, ~7–10% wall-clock overhead, and a consistent test-accuracy lift on every dataset tested.
 
 3. **Resampling subsumes topology choice.** Dynamic + small-world matches static + expander. "How often" matters more than "what."
-
----
-
-## Repository Structure
