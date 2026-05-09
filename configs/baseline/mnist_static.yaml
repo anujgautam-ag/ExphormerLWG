@@ -1,0 +1,27 @@
+run_name: mnist_static_expander
+seed: 0
+results_path: results/main_results.csv
+dataset:
+  name: MNIST
+  root: ./data/MNIST
+transform:
+  topology: expander
+  expander_degree: 10
+  num_virtual_nodes: 1
+model:
+  task: graph
+  pool: mean
+  hidden_dim: 40
+  num_layers: 5
+  num_heads: 4
+  out_dim: 10
+  dropout: 0.0
+  attn_dropout: 0.0
+  use_mpnn: true
+  dynamic: false
+  pe_dim: 8
+train:
+  epochs: 50
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 1.0e-5
